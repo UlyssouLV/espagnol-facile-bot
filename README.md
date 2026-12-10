@@ -11,25 +11,61 @@ Projet de loisir, pour le plaisir de faire un programme qui marche.
 > son interface. Ce programme passe par un vrai navigateur et fait des pauses entre les
 > exercices, mais reste un robot : utilise-le avec modération, ton compte pourrait être bloqué.
 
-## Installation
-
-Il faut Python 3.10 ou plus récent.
+## Démarrage rapide
 
 ```bash
-git clone <ce dépôt> && cd <dossier>
-python3 -m venv .venv && source .venv/bin/activate
-pip install -e .
-playwright install chromium
+cd espagnol-facile-bot
+source .venv/bin/activate      # Windows : .venv\Scripts\Activate.ps1
+ef-bot
 ```
 
-(Avec [uv](https://docs.astral.sh/uv/) : `uv venv && uv pip install -e . && .venv/bin/playwright install chromium`.)
+Pas encore installé ? Voir juste en dessous.
 
-## Utilisation
+## Installation (une seule fois)
+
+Il faut Python 3.10 ou plus récent et git.
+
+**Mac / Linux**
+
+```bash
+git clone https://github.com/UlyssouLV/espagnol-facile-bot.git
+cd espagnol-facile-bot
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+playwright install chromium    # Linux : playwright install --with-deps chromium
+pytest                         # doit afficher « 6 passed »
+```
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/UlyssouLV/espagnol-facile-bot.git
+cd espagnol-facile-bot
+py -m venv .venv
+.venv\Scripts\Activate.ps1     # si refusé : Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+pip install -e ".[dev]"
+playwright install chromium
+pytest
+```
+
+## Lancement
+
+À chaque nouvelle session de terminal, active d'abord l'environnement depuis le dossier du projet :
+
+```bash
+source .venv/bin/activate      # Windows : .venv\Scripts\Activate.ps1
+```
+
+Puis :
 
 ```bash
 ef-bot             # l'assistant pose ses questions, montre la liste prévue, puis lance
-ef-bot --dry-run   # montre seulement les exercices qui seraient choisis
+ef-bot --dry-run   # montre seulement les exercices qui seraient choisis, sans rien envoyer
 ```
+
+Sans activer l'environnement, ça marche aussi : `.venv/bin/ef-bot` (Windows : `.venv\Scripts\ef-bot`).
+Pour un premier essai, demande 5 exercices et connecte-toi à la main dans la fenêtre du navigateur.
 
 L'assistant demande :
 
