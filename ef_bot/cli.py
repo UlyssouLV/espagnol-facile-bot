@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
 import os
 import sys
 import webbrowser
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 
 import questionary
@@ -36,8 +38,22 @@ class Settings:
 
 
 def _ask(question):
-    """Pose une question ; Ctrl+C quitte proprement."""
-    answer = question.ask()
+    """Pose une question ; Ctrl+C quitte proprement.
+
+    Quand le navigateur est ouvert, Playwright occupe la boucle asyncio du fil principal
+    et questionary ne peut pas y démarrer la sienne : on pose alors la question dans un
+    fil à part.
+    """
+    try:
+        asyncio.get_running_loop()
+        loop_busy = True
+    except RuntimeError:
+        loop_busy = False
+    if loop_busy:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            answer = pool.submit(question.ask).result()
+    else:
+        answer = question.ask()
     if answer is None:
         console.print("\nAnnulé.")
         sys.exit(1)

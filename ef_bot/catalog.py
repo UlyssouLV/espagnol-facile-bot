@@ -135,7 +135,8 @@ def select(
     for e in pool:
         buckets[e.stars][e.category].append(e)
 
-    cursors = {s: 0 for s in stars}
+    # chaque niveau commence sa rotation à une catégorie différente
+    cursors = {s: i for i, s in enumerate(stars)}
     chosen: list[Exercise] = []
     level_cycle = list(stars)
     i = 0
