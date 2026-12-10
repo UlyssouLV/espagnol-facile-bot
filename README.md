@@ -5,15 +5,6 @@ Un assistant en ligne de commande qui enchaîne des exercices variés sur
 (compte, connexion, nombre d'exercices, niveaux…), choisit les exercices, les remplit
 et les envoie, puis fait un compte rendu.
 
-Projet de loisir, pour le plaisir de faire un programme qui marche.
-
-> ⚠️ Les conditions d'utilisation du site (article 15) demandent de n'y accéder que par
-> son interface. Ce programme passe par un vrai navigateur et fait des pauses entre les
-> exercices, mais reste un robot : utilise-le avec modération, ton compte pourrait être bloqué.
-
-## Démarrage rapide
-
-Il faut Python 3.10 ou plus récent et git. Ensuite :
 
 ```bash
 git clone https://github.com/UlyssouLV/espagnol-facile-bot.git
@@ -67,9 +58,6 @@ ef-bot             # l'assistant pose ses questions, montre la liste prévue, pu
 ef-bot --dry-run   # montre seulement les exercices qui seraient choisis, sans rien envoyer
 ```
 
-Sans activer l'environnement, ça marche aussi : `.venv/bin/ef-bot` (Windows : `.venv\Scripts\ef-bot`).
-Pour un premier essai, demande 5 exercices et connecte-toi à la main dans la fenêtre du navigateur.
-
 L'assistant demande :
 
 1. si tu as un compte (il peut ouvrir la page d'inscription, ou continuer sans compte,
@@ -109,17 +97,3 @@ cookies de session sont gardés dans `.session/state.json` (ignoré par git).
 Types d'exercices pris en charge : listes déroulantes, champs à remplir, phrases à
 reconstituer. Ceux qui demandent de remettre des lignes dans l'ordre sont ignorés, et le
 programme passe au suivant.
-
-## Tests
-
-```bash
-pip install -e ".[dev]"
-pytest
-```
-
-## Limites connues
-
-- La connexion par identifiants n'a pas pu être testée sans compte ; si elle échoue,
-  choisis « Me connecter moi-même dans la fenêtre du navigateur ».
-- Le classement par catégorie se fait sur les mots du titre, c'est approximatif.
-- Si le site change sa structure, le programme s'arrête après 5 erreurs d'affilée.
