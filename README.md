@@ -13,23 +13,28 @@ Projet de loisir, pour le plaisir de faire un programme qui marche.
 
 ## Démarrage rapide
 
-```bash
-cd espagnol-facile-bot
-source .venv/bin/activate      # Windows : .venv\Scripts\Activate.ps1
-ef-bot
-```
-
-Pas encore installé ? Voir juste en dessous.
-
-## Installation (une seule fois)
-
-Il faut Python 3.10 ou plus récent et git.
-
-**Mac / Linux**
+Il faut Python 3.10 ou plus récent et git. Ensuite :
 
 ```bash
 git clone https://github.com/UlyssouLV/espagnol-facile-bot.git
 cd espagnol-facile-bot
+```
+
+| | Mac / Linux | Windows |
+|---|---|---|
+| **Installer** (une seule fois) | `./installer.sh` | double-clic sur `installer.bat` |
+| **Lancer** | `./lancer.sh` | double-clic sur `lancer.bat` |
+| **Juste voir la liste prévue** | `./lancer.sh --dry-run` | `lancer.bat --dry-run` dans un terminal |
+
+`installer` vérifie la version de Python, crée l'environnement `.venv`, installe les
+bibliothèques et le navigateur Chromium, puis lance les tests. `lancer` fait l'installation
+tout seul si elle n'a pas encore été faite.
+
+## Installation à la main (si les scripts ne marchent pas)
+
+**Mac / Linux**
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
@@ -40,8 +45,6 @@ pytest                         # doit afficher « 6 passed »
 **Windows (PowerShell)**
 
 ```powershell
-git clone https://github.com/UlyssouLV/espagnol-facile-bot.git
-cd espagnol-facile-bot
 py -m venv .venv
 .venv\Scripts\Activate.ps1     # si refusé : Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
 pip install -e ".[dev]"
@@ -49,7 +52,7 @@ playwright install chromium
 pytest
 ```
 
-## Lancement
+## Lancement sans les scripts
 
 À chaque nouvelle session de terminal, active d'abord l'environnement depuis le dossier du projet :
 
